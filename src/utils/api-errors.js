@@ -5,12 +5,12 @@ class ApiError extends Error{
         this.message=message;
         this.data=null;
         this.success=false;
-        this.error=errors;
+        this.error=error;
 
         if(stack){
             this.stack=stack;
         }else{
-            Error.stackTraceLimit(this,this.constructor)
+            Error.captureStackTrace (this,this.constructor)
         }
     }
 }
